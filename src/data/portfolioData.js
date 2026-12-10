@@ -62,8 +62,8 @@ export const PROFILE = {
   roles: [
     'Software Developer & Full-Stack Engineer',
     'Architect of VetAI 360 (IoT + AI Platform)',
-    'React · Node.js · Python Flask Developer',
-    'B.E. Computer Science Undergraduate (2027)',
+    'React · TypeScript · Node.js · Flask Developer',
+    'B.E. Computer Engineering Undergraduate (2027)',
   ],
   location: 'Karnataka, India',
   email: 'sharanke252@gmail.com',
@@ -76,7 +76,7 @@ export const PROFILE = {
   stats: [
     { value: '3', label: 'Shipped Projects' },
     { value: '4-Tier', label: 'AI + IoT Architecture' },
-    { value: '2027', label: 'B.E. CSE Graduation' },
+    { value: '2027', label: 'B.E. CE Graduation' },
   ],
 };
 
@@ -87,11 +87,11 @@ export const SKILL_CATEGORIES = [
     tag: 'client/',
     color: '#6344f5',
     items: [
-      { name: 'React 18', detail: 'SPA / Hooks' },
+      { name: 'React & TypeScript', detail: 'SPA / Hooks' },
       { name: 'Three.js & R3F', detail: '3D WebGL' },
       { name: 'JavaScript (ES6+)', detail: 'Async / DOM' },
       { name: 'Tailwind CSS', detail: 'Design Systems' },
-      { name: 'HTML5 & CSS3', detail: 'Grid / Semantics' },
+      { name: 'HTML5 & CSS3', detail: 'Grid / PWA' },
       { name: 'Recharts & Leaflet', detail: 'Charts / GIS' },
     ],
   },
@@ -203,33 +203,127 @@ export const PROJECTS = [
   },
   {
     id: 'pharmaflow',
-    badge: 'Full-Stack Web App',
-    eyebrow: 'Healthcare & Inventory Operations',
-    title: 'Pharma Flow',
+    badge: 'Full-Stack & Offline PWA',
+    eyebrow: 'Clinic & Dispensary Inventory Platform',
+    title: 'PharmaFlow — Medicine Inventory & Expiry Tracker',
     summary:
-      'A role-based pharmacy management application built to streamline medicine inventory control, customer billing, supplier procurement, and proactive expiry monitoring.',
+      'A full-stack medicine inventory and clinic dispensary platform built to eliminate stockouts and expired medicine wastage through real-time stock thresholds, expiry countdowns, supplier import pipelines, and offline PWA support.',
     highlights: [
-      'Tracks batch-level medicine inventory with automated low-stock and near-expiry alerts to minimize wastage.',
-      'Combines structured customer billing with supplier order management backed by MongoDB.',
+      'Real-time stock & expiry engine with color-coded alerts (In-Stock, Low, Critical, Expired), exact expiry countdowns, live search/filtering, and CSV inventory exports.',
+      'Secured Node.js + Express REST API (/api/auth, /api/medicines, /api/medicines/stats) using JWT stateless sessions, bcryptjs hashing, and express-validator.',
+      'MongoDB + Mongoose schemas with compound indexes (user + name, user + expiry), XLSX supplier bulk import scripts, and auto-generated procurement reorder lists.',
     ],
-    tags: ['React.js', 'HTML5', 'CSS3', 'MongoDB'],
-    repoUrl: null,
-    hasModal: false,
+    tags: [
+      'Node.js & Express',
+      'MongoDB & Mongoose',
+      'JWT & bcrypt',
+      'HTML5 / CSS3 / JS',
+      'Offline PWA',
+      'XLSX Import',
+      'Docker',
+    ],
+    repoUrl: 'https://github.com/SharanKE/pharma',
+    hasModal: true,
+    tiers: [
+      {
+        title: '01. Client Dashboard & Offline PWA',
+        color: '#6344f5',
+        bullets: [
+          'Multi-page web client (register, login, live inventory dashboard) with responsive layout.',
+          'Color-coded stock status indicators, exact days-to-expiry countdowns, and search/filter controls.',
+          'Offline-capable Progressive Web App (PWA) workflow plus 1-click CSV export.',
+        ],
+      },
+      {
+        title: '02. Express REST API & Security',
+        color: '#0ea5e9',
+        bullets: [
+          'Modular Express routes for authentication (/api/auth/*) and medicines (/api/medicines/*).',
+          'Stateless JWT bearer authentication paired with bcryptjs password salting & hashing.',
+          'Strict server-side request validation via express-validator and configured CORS isolation.',
+        ],
+      },
+      {
+        title: '03. MongoDB Schema & Indexing',
+        color: '#10b981',
+        bullets: [
+          'Mongoose models for Users (clinic metadata & roles) and Medicines (batch, unit, threshold, supplier).',
+          'Compound indexes on (user + name) and (user + expiry) for fast lookup and expiry queries.',
+          'Automated seed script (seed.js) populating sample clinics and 15 multi-status medicine batches.',
+        ],
+      },
+      {
+        title: '04. Supplier Alerts & Deployment',
+        color: '#f59e0b',
+        bullets: [
+          'Excel (.xlsx) supplier ingestion pipeline via scripts/importSuppliers.js.',
+          'Dedicated supplierAlertService generating automatic procurement reorder lists for critical/expired stock.',
+          'Docker Compose MongoDB setup plus optional in-memory demo mode for zero-setup previews.',
+        ],
+      },
+    ],
   },
   {
     id: 'qr-attendance',
-    badge: 'Web Automation',
-    eyebrow: 'Campus Utility System',
-    title: 'QR Code-Based Attendance System',
+    badge: 'Role-Based React + TypeScript App',
+    eyebrow: 'VTU Smart Campus Attendance Platform',
+    title: 'AMS-QR — VTU Smart Attendance Management System',
     summary:
-      'A lightweight QR-driven attendance web system enabling instant browser-based scanning, validation, and automated relational record keeping.',
+      'A role-based React and TypeScript attendance platform tailored for VTU engineering workflows—combining dynamic time-bound QR session tokens, browser camera scanning, and GPS campus verification to prevent proxy attendance.',
     highlights: [
-      'Instant camera QR scanning verifies student tokens and prevents duplicate roll-call submissions.',
-      'Stores timestamped session logs in MySQL for clean auditing and attendance reporting.',
+      'Protected role-based portals for Admin (student & timetable management), Faculty (live class sessions & scan logs), and Students (QR scanner & subject attendance stats).',
+      'Faculty sessions generate dynamic time-limited QR tokens (10-minute countdown window) using qrcode tied to active timetable slots with live present counts.',
+      'Student scanner decodes QR codes via live camera or image upload (jsQR) and enforces session-timeout, QR-validity, and GPS proximity checks (FAIL_GPS / FAIL_TIMEOUT).',
     ],
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'MySQL'],
+    tags: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'React Router',
+      'qrcode',
+      'jsQR',
+      'GPS Verification',
+    ],
     repoUrl: null,
-    hasModal: false,
+    hasModal: true,
+    tiers: [
+      {
+        title: '01. Role-Based Portals & Routing',
+        color: '#6344f5',
+        bullets: [
+          'React Router v6 ProtectedRoute guards isolating Admin, Faculty, and Student workspaces.',
+          'Structured TypeScript domain models for USN, semester, section, timetable slots, and parent contacts.',
+          'Responsive shared Layout shell with role-aware navigation and session state.',
+        ],
+      },
+      {
+        title: '02. Dynamic Time-Bound QR Engine',
+        color: '#0ea5e9',
+        bullets: [
+          'Faculty SessionView generates fresh QR tokens using qrcode on an active 10-minute countdown.',
+          'Real-time scan log tracking student name, USN, timestamp, and SUCCESS/FAILED audit reasons.',
+          'Live headcount tracking synchronized against active timetable entries.',
+        ],
+      },
+      {
+        title: '03. Camera Scan & Anti-Proxy GPS',
+        color: '#10b981',
+        bullets: [
+          'Multi-stage verification pipeline: PERMISSION → CAMERA → PROCESSING → GPS_CHECK → RESULT.',
+          'Decodes live camera frames or uploaded QR images directly in-browser via jsQR.',
+          'Blocks invalid QR codes, expired sessions (FAIL_TIMEOUT), and off-campus scans (FAIL_GPS).',
+        ],
+      },
+      {
+        title: '04. VTU Subject Attendance Analytics',
+        color: '#f59e0b',
+        bullets: [
+          'Computes per-subject attendance percentages (totalClasses vs attendedClasses) per VTU subject code.',
+          'Tracks overall student attendance standing alongside parent email/phone alert metadata.',
+          'Fast Vite + TypeScript frontend architecture ready for backend API persistence.',
+        ],
+      },
+    ],
   },
 ];
 
@@ -237,7 +331,7 @@ export const EDUCATION = [
   {
     tag: 'B.E.',
     period: '2023 — 2027 · CGPA: 6.5',
-    title: 'Computer Science & Engineering',
+    title: 'Computer Engineering',
     org: 'PES Institute of Technology and Management, Shivamogga',
     note: 'Core coursework in Data Structures, Algorithms, DBMS, Operating Systems, and Software Engineering; Phase-II Capstone: VetAI 360.',
   },

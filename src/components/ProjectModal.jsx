@@ -36,7 +36,7 @@ export default function ProjectModal({ project, open, onClose }) {
       }}
     >
       <div className="modal-head">
-        <span className="modal-head-meta">// {project.id} — 4-Tier Architecture Breakdown</span>
+        <span className="modal-head-meta">// {project.id} — Architecture &amp; System Breakdown</span>
         <button type="button" className="mini-btn" onClick={onClose} aria-label="Close modal">
           <X size={15} />
         </button>

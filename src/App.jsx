@@ -168,9 +168,8 @@ export default function App() {
               <span className="cursor" aria-hidden="true" />
             </div>
             <p className="lead">
-              Computer Science &amp; Engineering undergraduate at PESITM, Shivamogga. I build
-              end-to-end web platforms combining React, Node.js, real-time telemetry, and applied
-              machine learning.
+              Computer Engineering undergraduate at PESITM, Shivamogga. I build end-to-end web
+              platforms combining React, Node.js, real-time telemetry, and applied machine learning.
             </p>
             <div className="btn-row">
               <button
@@ -518,7 +517,7 @@ export default function App() {
       </div>
 
       <ProjectModal
-        project={PROJECTS[0]}
+        project={activeProject}
         open={modalOpen}
         onClose={() => setModalOpen(false)}
       />
